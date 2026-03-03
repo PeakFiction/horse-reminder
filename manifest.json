@@ -1,0 +1,25 @@
+{
+  "manifest_version": 2,
+  "name": "Horse Reminder",
+  "version": "1.0",
+  "description": "Shows a horse after 2 minutes on Twitter to stop doomscrolling.",
+  "browser_specific_settings": {
+    "gecko": {
+      "data_collection_permissions": {
+        "required": ["none"],
+        "optional": []
+      }
+    }
+  },
+  "permissions": [
+    "activeTab"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://*.twitter.com/*", "*://*.x.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": ["horse.png", "ominous_music.mp3", "horse_neigh.wav"]
+}
